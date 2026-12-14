@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fi_background"
+    android:padding="16dp">
+
+    <!-- TITLE -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Found Items"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="@color/fi_text"
+        android:layout_marginBottom="12dp" />
+
+    <!-- SEARCH ALWAYS VISIBLE -->
+    <EditText
+        android:id="@+id/editSearchFound"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Search found items..."
+        android:inputType="text"
+        android:singleLine="true"
+        android:imeOptions="actionSearch"
+        android:padding="14dp"
+        android:background="@drawable/bg_input_field"
+        android:textColor="@color/fi_text"
+        android:textColorHint="@color/fi_muted" />
+
+    <!-- TOGGLE FILTERS BUTTON -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnToggleFiltersFound"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:text="SET FILTERS"
+        android:textStyle="bold"
+        android:textColor="#5C4033"
+        android:backgroundTint="#E9DFD5" />
+
+    <!-- COLLAPSIBLE FILTERS -->
+    <LinearLayout
+        android:id="@+id/layoutFiltersFound"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:background="@drawable/bg_form_card"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <!-- CATEGORY -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Category"
+            android:textStyle="bold"
+            android:textColor="#5C4033" />
+
+        <Spinner
+            android:id="@+id/spinnerCategoryFound"
+            android:layout_width="match_parent"
+            android:layout_height="42dp" />
+
+        <!-- COLOR -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Color"
+            android:textStyle="bold"
+            android:textColor="#5C4033" />
+
+        <Spinner
+            android:id="@+id/spinnerColorFound"
+            android:layout_width="match_parent"
+            android:layout_height="42dp" />
+
+        <!-- LOCATION FILTER -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Location"
+            android:textStyle="bold"
+            android:textColor="#5C4033" />
+
+        <EditText
+            android:id="@+id/editFilterLocationFound"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:hint="Search by location..."
+            android:inputType="text"
+            android:singleLine="true"
+            android:padding="12dp"
+            android:textSize="14sp"
+            android:background="@drawable/bg_input_field"
+            android:textColor="#5C4033"
+            android:textColorHint="#84756C" />
+
+        <!-- DATE TYPE -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Filter date by"
+            android:textStyle="bold"
+            android:textColor="#5C4033" />
+
+        <Spinner
+            android:id="@+id/spinnerDateTypeFound"
+            android:layout_width="match_parent"
+            android:layout_height="42dp" />
+
+        <!-- DATE RANGE AND SORT -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="6dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Date range"
+                    android:textStyle="bold"
+                    android:textColor="#5C4033" />
+
+                <Spinner
+                    android:id="@+id/spinnerDateRangeFound"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Sort by"
+                    android:textStyle="bold"
+                    android:textColor="#5C4033" />
+
+                <Spinner
+                    android:id="@+id/spinnerDateSortFound"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- CLOSE FILTER PANEL -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnApplyFiltersFound"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="12dp"
+            android:text="DONE"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null" />
+
+    </LinearLayout>
+
+    <!-- NO RESULTS -->
+    <TextView
+        android:id="@+id/textNoFoundResults"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No found items match your search."
+        android:textSize="15sp"
+        android:textColor="@color/fi_muted"
+        android:gravity="center"
+        android:padding="24dp"
+        android:visibility="gone" />
+
+    <!-- RECYCLER VIEW -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerFoundItems"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="10dp"
+        android:clipToPadding="false"
+        tools:listitem="@layout/item_object" />
+
+</LinearLayout>

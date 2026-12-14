@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F4ED"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/btnProfileBack"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:text="‹  Back to Home"
+            android:textColor="#5C4033"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="My Profile"
+            android:textColor="#5C4033"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Manage your personal information"
+            android:textColor="#84756C"
+            android:textSize="14sp"
+            android:layout_marginBottom="24dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_form_card"
+            android:padding="20dp">
+
+            <!-- PROFILE PHOTO -->
+            <ImageView
+                android:id="@+id/imageProfileAvatar"
+                android:layout_width="104dp"
+                android:layout_height="104dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_profile_avatar"
+                android:clipToOutline="true"
+                android:src="@android:drawable/ic_menu_camera"
+                android:scaleType="centerCrop"
+                android:contentDescription="Profile photo" />
+
+            <Button
+                android:id="@+id/btnChooseProfilePhoto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="Change photo"
+                android:textColor="#5C4033"
+                android:backgroundTint="#E9DFD5"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="20dp" />
+
+            <!-- FIRST NAME -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="First name"
+                android:textStyle="bold"
+                android:textColor="#5C4033" />
+
+            <EditText
+                android:id="@+id/editProfileFirstName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPersonName"
+                android:minHeight="50dp"
+                android:hint="First name" />
+
+            <!-- LAST NAME -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Last name"
+                android:textStyle="bold"
+                android:textColor="#5C4033"
+                android:layout_marginTop="12dp" />
+
+            <EditText
+                android:id="@+id/editProfileLastName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPersonName"
+                android:minHeight="50dp"
+                android:hint="Last name" />
+
+            <!-- USERNAME -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Username"
+                android:textStyle="bold"
+                android:textColor="#5C4033"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                android:id="@+id/textProfileUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#84756C"
+                android:textSize="16sp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp" />
+
+            <!-- EMAIL -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Email"
+                android:textStyle="bold"
+                android:textColor="#5C4033"
+                android:layout_marginTop="12dp" />
+
+            <TextView
+                android:id="@+id/textProfileEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#84756C"
+                android:textSize="16sp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp" />
+
+            <!-- PHONE -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Phone number"
+                android:textStyle="bold"
+                android:textColor="#5C4033"
+                android:layout_marginTop="12dp" />
+
+            <EditText
+                android:id="@+id/editProfilePhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="phone"
+                android:minHeight="50dp"
+                android:hint="+389..." />
+
+            <CheckBox
+                android:id="@+id/checkSharePhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Allow other users to see my phone number"
+                android:textColor="#5C4033"
+                android:layout_marginTop="12dp" />
+
+
+            <!-- SHARE EMAIL PRIVACY -->
+            <CheckBox
+                android:id="@+id/checkShareEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Share my email address"
+                android:textSize="15sp"
+                android:textColor="#5C4033"
+                android:buttonTint="#5C4033"
+                android:checked="false" />
+
+
+            <!-- SAVE -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSaveProfile"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="SAVE CHANGES"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:background="@drawable/bg_primary_button"
+                android:backgroundTint="@null"
+                android:layout_marginTop="24dp" />
+
+
+            <!-- MY POSTS BUTTON -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnMyPosts"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="12dp"
+                android:text="MY POSTS"
+                android:textColor="#5C4033"
+                android:textStyle="bold"
+                android:background="@drawable/bg_form_card"
+                android:backgroundTint="@null" />
+
+            <!-- MY FAVORITES -->
+            <Button
+                android:id="@+id/btnMyFavorites"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:text="♡  SEE MY FAVORITES"
+                android:textStyle="bold"
+                android:textColor="#5C4033"
+                android:backgroundTint="#E9DFD5" />
+
+
+            <!-- LOGOUT -->
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="LOG OUT"
+                android:textColor="#9C3636"
+                android:backgroundTint="#F1E8E5"
+                android:layout_marginTop="12dp" />
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

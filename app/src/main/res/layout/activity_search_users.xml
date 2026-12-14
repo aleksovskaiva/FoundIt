@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8F4ED"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/btnSearchUsersBack"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:text="‹  Back"
+        android:textColor="#5C4033"
+        android:textSize="16sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Find Users"
+        android:textColor="#5C4033"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="20dp"
+        android:text="Search for other FoundIt members"
+        android:textColor="#84756C"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/editSearchUsername"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:background="@drawable/bg_form_card"
+        android:padding="14dp"
+        android:hint="Search by username..."
+        android:inputType="text"
+        android:singleLine="true"
+        android:textColor="#5C4033"
+        android:textColorHint="#84756C" />
+
+    <TextView
+        android:id="@+id/textSearchUsersEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:text="Enter a username to search."
+        android:textColor="#84756C"
+        android:textSize="14sp" />
+
+    <ListView
+        android:id="@+id/listSearchUsers"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp"
+        android:divider="#E9DFD5"
+        android:dividerHeight="1dp" />
+
+</LinearLayout>

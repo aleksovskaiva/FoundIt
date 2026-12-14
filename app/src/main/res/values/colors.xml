@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="fi_background">#F8F4ED</color>
+    <color name="fi_surface">#FFFDF9</color>
+    <color name="fi_brown">#5C4033</color>
+    <color name="fi_text">#302B27</color>
+    <color name="fi_muted">#77685C</color>
+    <color name="fi_sand">#EEE6DB</color>
+    <color name="fi_border">#E6D9CA</color>
+
+</resources>

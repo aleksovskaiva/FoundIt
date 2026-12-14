@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8F4ED"
+    android:padding="20dp">
+
+    <!-- BACK BUTTON -->
+    <TextView
+        android:id="@+id/btnFavoritesBack"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:text="‹  Back to Profile"
+        android:textColor="#5C4033"
+        android:textSize="16sp" />
+
+    <!-- TITLE -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="My Favorites"
+        android:textColor="#5C4033"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <!-- SUBTITLE -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:text="Items you have saved for later"
+        android:textColor="#84756C"
+        android:textSize="14sp" />
+
+    <!-- EMPTY STATE -->
+    <TextView
+        android:id="@+id/textNoFavorites"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="You haven't saved any favorite items yet."
+        android:textSize="15sp"
+        android:textColor="#84756C"
+        android:gravity="center"
+        android:padding="24dp"
+        android:visibility="gone" />
+
+    <!-- FAVORITES LIST -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerFavorites"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false" />
+
+</LinearLayout>

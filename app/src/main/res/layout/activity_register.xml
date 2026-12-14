@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#7E8FAF">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp">
+
+            <!-- TITLE -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Join FoundIt"
+                android:textSize="38sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp" />
+
+            <!-- SUBTITLE -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="The art of being kind."
+                android:textSize="16sp"
+                android:textColor="#E8EEF8"
+                android:layout_marginBottom="24dp" />
+
+            <!-- REGISTER CARD -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_form_card"
+                android:padding="24dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Create account"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#17233D"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your journey with us starts here."
+                    android:textSize="14sp"
+                    android:textColor="#526078"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- FIRST NAME -->
+                <EditText
+                    android:id="@+id/editFirstName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:hint="First name"
+                    android:inputType="textPersonName|textCapWords"
+                    android:autofillHints="givenName"
+                    android:textColor="#17233D"
+                    android:textColorHint="#526078"
+                    android:backgroundTint="#806B65A6" />
+
+                <!-- LAST NAME -->
+                <EditText
+                    android:id="@+id/editLastName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:hint="Last name"
+                    android:inputType="textPersonName|textCapWords"
+                    android:autofillHints="familyName"
+                    android:textColor="#17233D"
+                    android:textColorHint="#526078"
+                    android:backgroundTint="#806B65A6"
+                    android:layout_marginTop="10dp" />
+
+                <!-- USERNAME -->
+                <EditText
+                    android:id="@+id/editUsername"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:hint="Username"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:textColor="#17233D"
+                    android:textColorHint="#526078"
+                    android:backgroundTint="#806B65A6"
+                    android:layout_marginTop="10dp" />
+
+                <!-- EMAIL -->
+                <EditText
+                    android:id="@+id/editEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:hint="Email address"
+                    android:inputType="textEmailAddress"
+                    android:autofillHints="emailAddress"
+                    android:textColor="#17233D"
+                    android:textColorHint="#526078"
+                    android:backgroundTint="#806B65A6"
+                    android:layout_marginTop="10dp" />
+
+                <!-- PASSWORD -->
+                <EditText
+                    android:id="@+id/editPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:hint="Password (min. 8 characters)"
+                    android:inputType="textPassword"
+                    android:autofillHints="newPassword"
+                    android:textColor="#17233D"
+                    android:textColorHint="#526078"
+                    android:backgroundTint="#806B65A6"
+                    android:layout_marginTop="10dp" />
+
+                <!-- CONFIRM PASSWORD -->
+                <EditText
+                    android:id="@+id/editConfirmPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:hint="Confirm password"
+                    android:inputType="textPassword"
+                    android:autofillHints="newPassword"
+                    android:textColor="#17233D"
+                    android:textColorHint="#526078"
+                    android:backgroundTint="#806B65A6"
+                    android:layout_marginTop="10dp" />
+
+                <!-- CREATE ACCOUNT -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnCreateAccount"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="CREATE ACCOUNT"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_primary_button"
+                    android:backgroundTint="@null"
+                    android:layout_marginTop="24dp" />
+
+                <!-- BACK TO LOGIN -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnBackToLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="BACK TO LOGIN"
+                    android:textColor="#5E4A95"
+                    android:background="@android:color/transparent"
+                    android:backgroundTint="@null"
+                    android:layout_marginTop="8dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

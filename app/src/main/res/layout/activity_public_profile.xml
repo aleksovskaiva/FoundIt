@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F4ED"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- BACK -->
+        <TextView
+            android:id="@+id/btnPublicProfileBack"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:text="‹  Back"
+            android:textColor="#5C4033"
+            android:textSize="16sp" />
+
+        <!-- TITLE -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="User Profile"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#5C4033"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- PROFILE CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_form_card"
+            android:padding="20dp">
+
+            <!-- AVATAR -->
+            <ImageView
+                android:id="@+id/imagePublicAvatar"
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_profile_avatar"
+                android:clipToOutline="true"
+                android:scaleType="centerCrop"
+                android:src="@android:drawable/ic_menu_myplaces"
+                android:contentDescription="User profile photo" />
+
+            <!-- FULL NAME -->
+            <TextView
+                android:id="@+id/textPublicFullName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:textColor="#5C4033"
+                android:textSize="23sp"
+                android:textStyle="bold" />
+
+            <!-- USERNAME -->
+            <TextView
+                android:id="@+id/textPublicUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:textColor="#84756C"
+                android:textSize="16sp" />
+
+            <!-- EMAIL LABEL -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="Email"
+                android:textColor="#5C4033"
+                android:textStyle="bold" />
+
+            <!-- EMAIL VALUE -->
+            <TextView
+                android:id="@+id/textPublicEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="#84756C"
+                android:visibility="gone"
+                android:textSize="16sp" />
+
+
+            <!-- EMAIL BUTTON -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSendEmail"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:text="SEND EMAIL"
+                android:textColor="#5C4033"
+                android:textStyle="bold"
+                android:visibility="gone"
+                android:backgroundTint="#E9DFD5" />
+
+
+            <!-- PHONE SECTION -->
+            <LinearLayout
+                android:id="@+id/layoutPublicPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Phone number"
+                    android:textColor="#5C4033"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/textPublicPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="#84756C"
+                    android:textSize="16sp" />
+
+                <!-- CALL BUTTON -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPublicCall"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="16dp"
+                    android:text="CALL"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_primary_button"
+                    android:backgroundTint="@null" />
+
+            </LinearLayout>
+            <!-- SEE USER POSTS -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSeeUserPosts"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="24dp"
+                android:text="SEE POSTS"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:background="@drawable/bg_primary_button"
+                android:backgroundTint="@null" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sectionReporter"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="20dp"
+    android:layout_marginBottom="16dp"
+    android:orientation="vertical"
+    android:background="@drawable/bg_form_card"
+    android:padding="20dp"
+    android:visibility="gone">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="REPORTED BY"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#84756C"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/textReporterName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        android:textColor="#5C4033" />
+
+    <TextView
+        android:id="@+id/textReporterUsername"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textColor="#84756C"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/textReporterPhone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:textColor="#5C4033"
+        android:layout_marginTop="14dp"
+        android:visibility="gone" />
+
+
+    <!-- SEE REPORTER PROFILE -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnSeeProfile"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="16dp"
+        android:text="SEE PROFILE"
+        android:textColor="#5C4033"
+        android:textStyle="bold"
+        android:backgroundTint="#E9DFD5"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/rowContactActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="16dp"
+        android:visibility="gone">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnCallUser"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:text="CALL"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnMessageUser"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:text="MESSAGE"
+            android:textStyle="bold"
+            android:textColor="#5C4033"
+            android:backgroundTint="#E9DFD5" />
+
+    </LinearLayout>
+
+</LinearLayout>

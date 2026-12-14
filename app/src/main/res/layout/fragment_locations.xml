@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fi_background">
+
+    <!-- Interactive map area -->
+    <FrameLayout
+        android:id="@+id/mapContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Floating map header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_margin="14dp"
+        android:orientation="vertical"
+        android:background="#F7FFFDF9"
+        android:elevation="5dp"
+        android:padding="14dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Explore Items"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/fi_text" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Green: FOUND    •    Red: LOST"
+            android:textColor="@color/fi_muted"
+            android:textSize="13sp"
+            android:layout_marginTop="5dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tap an item photo to see its details."
+            android:textColor="@color/fi_muted"
+            android:textSize="12sp"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+
+    <!-- Empty database message -->
+    <TextView
+        android:id="@+id/textMapEmpty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_margin="20dp"
+        android:background="#F7FFFDF9"
+        android:padding="14dp"
+        android:text="No items with map locations yet."
+        android:textSize="14sp"
+        android:textColor="@color/fi_text"
+        android:visibility="gone" />
+
+</FrameLayout>
