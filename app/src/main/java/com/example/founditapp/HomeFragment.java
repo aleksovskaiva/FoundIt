@@ -14,7 +14,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
-
+import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -209,8 +209,13 @@ public class HomeFragment extends Fragment {
             }
         }
 
+
         // Show the profile button on Home
         showProfileShortcut();
+
+        // Load the logged-in user's profile photo
+        refreshProfileShortcutImage();
+
     }
 
     // Create a small circular profile button
@@ -299,6 +304,105 @@ public class HomeFragment extends Fragment {
 
             startActivity(intent);
         });
+    }
+
+
+    // Update Home profile button with the logged-in user's photo
+    private void refreshProfileShortcutImage() {
+
+        if (!isAdded() || profileShortcut == null) {
+            return;
+        }
+
+        // Default profile icon
+        profileShortcut.setImageResource(
+                android.R.drawable.ic_menu_myplaces
+        );
+
+        profileShortcut.setColorFilter(
+                Color.parseColor("#5C4033")
+        );
+
+        profileShortcut.setScaleType(
+                ImageView.ScaleType.CENTER_INSIDE
+        );
+
+        profileShortcut.setPadding(
+                dp(11),
+                dp(11),
+                dp(11),
+                dp(11)
+        );
+
+        // Keep the image circular
+        profileShortcut.setClipToOutline(true);
+
+
+        // Get the logged-in user's ID
+        long currentUserId = requireContext()
+                .getSharedPreferences(
+                        "FoundItSession",
+                        android.content.Context.MODE_PRIVATE
+                )
+                .getLong("logged_in_user_id", -1);
+
+        if (currentUserId <= 0) {
+            return;
+        }
+
+
+        // Read the profile from SQLite
+        DatabaseHelper.UserProfile user;
+
+        try (DatabaseHelper database =
+                     new DatabaseHelper(requireContext())) {
+
+            user = database.getUserProfile(currentUserId);
+        }
+
+
+        // Keep default icon if no photo exists
+        if (user == null
+                || user.avatarUri == null
+                || user.avatarUri.trim().isEmpty()) {
+
+            return;
+        }
+
+
+        // Display the saved profile photo
+        try {
+
+            profileShortcut.setImageURI(
+                    Uri.parse(user.avatarUri)
+            );
+
+            if (profileShortcut.getDrawable() == null) {
+
+                profileShortcut.setImageResource(
+                        android.R.drawable.ic_menu_myplaces
+                );
+
+                return;
+            }
+
+            // Remove icon coloring from the real photo
+            profileShortcut.clearColorFilter();
+
+            // Fill the circular button with the photo
+            profileShortcut.setScaleType(
+                    ImageView.ScaleType.CENTER_CROP
+            );
+
+            profileShortcut.setPadding(0, 0, 0, 0);
+
+        } catch (Exception e) {
+
+            // Use default icon if the photo cannot be loaded
+            profileShortcut.setImageResource(
+                    android.R.drawable.ic_menu_myplaces
+            );
+        }
     }
 
     // Remove button when leaving Home
