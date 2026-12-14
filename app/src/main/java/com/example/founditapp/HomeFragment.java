@@ -115,6 +115,21 @@ public class HomeFragment extends Fragment {
         });
 
 
+
+// Open FoundIt Smart Search Assistant
+        View btnAskFoundIt =
+                view.findViewById(R.id.btnAskFoundIt);
+
+        btnAskFoundIt.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    requireContext(),
+                    SearchAssistantActivity.class
+            );
+
+            startActivity(intent);
+        });
+
         return view;
     }
 

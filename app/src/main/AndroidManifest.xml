@@ -64,6 +64,13 @@
             android:name=".FavoritesActivity"
             android:exported="false" />
 
+
+        <activity
+            android:name=".SearchAssistantActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+
     </application>
 
 </manifest>

@@ -80,6 +80,21 @@
                 android:background="@drawable/bg_form_card"
                 android:backgroundTint="@null" />
 
+
+            <!-- SMART SEARCH ASSISTANT -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAskFoundIt"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="14dp"
+                android:text="✦ ASK FOUNDIT ASSISTANT"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:background="@drawable/bg_primary_button"
+                android:backgroundTint="@null" />
+
+
             <!-- REPORT LOST BUTTON -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnReportLost"
