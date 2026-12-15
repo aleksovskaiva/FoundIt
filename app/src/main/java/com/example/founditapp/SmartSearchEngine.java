@@ -162,6 +162,10 @@ public class SmartSearchEngine {
         List<String[]> requestedColors =
                 findGroups(cleanQuery, COLORS);
 
+        // Extract location specified by the user
+        String requiredLocation = extractLocation(cleanQuery);
+
+
         // Extract other meaningful words
         Set<String> extraWords = new LinkedHashSet<>();
 
@@ -247,6 +251,49 @@ public class SmartSearchEngine {
                 }
             }
 
+
+// STRICT COLOR FILTER
+// If the user specifies a color, every result
+// must contain that color in its name or description.
+            boolean allColorsMatch = true;
+
+            for (String[] group : requestedColors) {
+
+                if (!containsAny(title + " " + description, group)) {
+                    allColorsMatch = false;
+                    break;
+                }
+            }
+
+            if (!allColorsMatch) {
+                continue;
+            }
+
+
+// STRICT LOCATION FILTER
+// Every specified location word must match
+// the item's saved location.
+            if (!requiredLocation.isEmpty()) {
+
+                boolean locationMatches = true;
+
+                for (String locationWord :
+                        requiredLocation.split(" ")) {
+
+                    if (!containsTerm(location, locationWord)) {
+                        locationMatches = false;
+                        break;
+                    }
+                }
+
+                if (!locationMatches) {
+                    continue;
+                }
+
+                score += 15;
+                anyMatch = true;
+            }
+
             // Location, brand and other words
             for (String word : extraWords) {
 
@@ -289,6 +336,67 @@ public class SmartSearchEngine {
         }
 
         return new Result(targetStatus, matches);
+    }
+
+
+    // Extract location after words like "vo", "in", "near"
+    private String extractLocation(String query) {
+
+        String[] words = query.split(" ");
+
+        for (int i = 0; i < words.length - 1; i++) {
+
+            String word = words[i];
+
+            boolean isLocationMarker =
+                    word.equals("vo")
+                            || word.equals("kaj")
+                            || word.equals("blizu")
+                            || word.equals("okolu")
+                            || word.equals("in")
+                            || word.equals("at")
+                            || word.equals("near")
+                            || word.equals("around");
+
+            if (!isLocationMarker) {
+                continue;
+            }
+
+            List<String> locationWords = new ArrayList<>();
+
+            for (int j = i + 1;
+                 j < words.length && locationWords.size() < 3;
+                 j++) {
+
+                String next = words[j];
+
+                if (STOP_WORDS.contains(next)) {
+
+                    if (!locationWords.isEmpty()) {
+                        break;
+                    }
+
+                    continue;
+                }
+
+                if (isIntentWord(next)
+                        || belongsToGroups(
+                        next,
+                        findGroups(query, OBJECTS))
+                        || belongsToGroups(
+                        next,
+                        findGroups(query, COLORS))) {
+
+                    break;
+                }
+
+                locationWords.add(next);
+            }
+
+            return String.join(" ", locationWords);
+        }
+
+        return "";
     }
 
     // Detect whether user lost or found something
